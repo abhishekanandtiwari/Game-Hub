@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Game Hub</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Stars background -->
+<div id="stars"></div>
+<div class="nebula" id="orb1"></div>
+<div class="nebula" id="orb2"></div>
+<div class="nebula" id="orb3"></div>
+
+<!-- Welcome Screen -->
+<div id="welcome">
+  <div class="welcome-box">
+    <span class="welcome-icon" id="welcome-icon">🎮</span>
+    <h1>Game Hub</h1>
+    <p>9 games, one place. Enter your name to begin your adventure!</p>
+    <input type="text" id="name-input" placeholder="Your name…" maxlength="20" autofocus>
+    <button class="btn-enter" onclick="enterHub()">Let's Play! 🚀</button>
+  </div>
+</div>
+
+<!-- Greeting Bar -->
+<div id="greeting-bar" style="display:none">
+  <span class="greet-text" id="greet-text"></span>
+  <span class="greet-time" id="greet-time"></span>
+</div>
+
+<!-- Main Hub -->
+<div id="hub">
+  <div class="hub-title">
+    <h2>🎮 Game Hub</h2>
+    <p>Pick a game and start playing</p>
+  </div>
+
+  <!-- Game Grid -->
+  <div class="game-grid">
+    <div class="game-card" onclick="openGame('snake')" style="--c1:#6ee7f730;--c2:#185FA530"><span class="icon">🐍</span><div class="label">Snake</div></div>
+    <div class="game-card" onclick="openGame('ttt')" style="--c1:#c084fc30;--c2:#9333ea30"><span class="icon">✕○</span><div class="label">Tic-Tac-Toe</div></div>
+    <div class="game-card" onclick="openGame('memory')" style="--c1:#fbbf2430;--c2:#f5930030"><span class="icon">🃏</span><div class="label">Memory</div></div>
+    <div class="game-card" onclick="openGame('cricket')" style="--c1:#4ade8030;--c2:#1a6a2030"><span class="icon">🏏</span><div class="label">Cricket</div></div>
+    <div class="game-card" onclick="openGame('ludo')" style="--c1:#f8717130;--c2:#b91c1c30"><span class="icon">🎲</span><div class="label">Ludo</div></div>
+    <div class="game-card" onclick="openGame('puzzle')" style="--c1:#38bdf830;--c2:#0ea5e930"><span class="icon">🧩</span><div class="label">15 Puzzle</div></div>
+    <div class="game-card" onclick="openGame('sudoku')" style="--c1:#a78bfa30;--c2:#7c3aed30"><span class="icon">🔢</span><div class="label">Sudoku</div></div>
+    <div class="game-card" onclick="openGame('quiz')" style="--c1:#fb923c30;--c2:#ea580c30"><span class="icon">🧠</span><div class="label">Quiz</div></div>
+    <div class="game-card" onclick="openGame('scramble')" style="--c1:#34d39930;--c2:#05966930"><span class="icon">🔤</span><div class="label">Word Scramble</div></div>
+    <div class="game-card" onclick="openGame('math')" style="--c1:#60a5fa30;--c2:#2563eb30"><span class="icon">➕</span><div class="label">Math Rush</div></div>
+    <div class="game-card" onclick="openGame('bikerace')" style="--c1:#f9731630;--c2:#ea580c30"><span class="icon">🏍️</span><div class="label">Bike Race</div></div>
+    <div class="game-card" onclick="openGame('carrace')" style="--c1:#22d3ee30;--c2:#0891b230"><span class="icon">🏎️</span><div class="label">Car Race</div></div>
+    <div class="game-card" onclick="openGame('busride')" style="--c1:#facc1530;--c2:#ca8a0430"><span class="icon">🚌</span><div class="label">Bus Riding</div></div>
+  </div>
+
+  <!-- Back btn -->
+  <div id="back-bar" style="display:none;margin-bottom:1rem;text-align:left">
+    <button class="btn" onclick="goHome()">← All Games</button>
+  </div>
+
+  <!-- Game Panels -->
+
+  <!-- SNAKE -->
+  <div id="snake" class="game-panel">
+    <div class="panel-title">🐍 Snake</div>
+    <div class="info-bar">
+      <span class="stat">Score: <strong id="snake-score">0</strong></span>
+      <span class="stat">Best: <strong id="snake-best">0</strong></span>
+      <button class="btn" onclick="startSnake()">New Game</button>
+    </div>
+    <canvas id="snakeCanvas" width="300" height="300"></canvas>
+    <div id="snake-msg" class="status">Press New Game or an arrow key</div>
+    <div class="arrow-pad">
+      <div class="spacer"></div><button class="btn" onclick="snakeDir(0,-1)">↑</button><div class="spacer"></div>
+      <button class="btn" onclick="snakeDir(-1,0)">←</button><button class="btn" onclick="snakeDir(0,1)">↓</button><button class="btn" onclick="snakeDir(1,0)">→</button>
+    </div>
+  </div>
+
+  <!-- TIC-TAC-TOE -->
+  <div id="ttt" class="game-panel">
+    <div class="panel-title">✕○ Tic-Tac-Toe</div>
+    <div class="info-bar">
+      <span class="stat">X wins: <strong id="xw">0</strong></span>
+      <span class="stat">O wins: <strong id="ow">0</strong></span>
+      <span class="stat">Draws: <strong id="dw">0</strong></span>
+      <button class="btn" onclick="initTTT()">New Game</button>
+    </div>
+    <div id="ttt-status" class="status">Your turn (X)</div>
+    <div id="ttt-board"></div>
+    <div class="hint">You are X — AI plays O</div>
+  </div>
+
+  <!-- MEMORY -->
+  <div id="memory" class="game-panel">
+    <div class="panel-title">🃏 Memory Match</div>
+    <div class="info-bar">
+      <span class="stat">Moves: <strong id="mem-moves">0</strong></span>
+      <span class="stat">Pairs: <strong id="mem-pairs">0</strong>/8</span>
+      <button class="btn" onclick="initMemory()">New Game</button>
+    </div>
+    <div id="mem-board"></div>
+    <div id="mem-status" class="status"></div>
+  </div>
+
+  <!-- CRICKET -->
+  <div id="cricket" class="game-panel">
+    <div class="panel-title">🏏 Street Cricket</div>
+    <div id="cricket-game">
+      <div class="cricket-score">
+        <div class="team-score"><h3>You</h3><div class="runs" id="your-runs">0</div><div class="wickets" id="your-wkts">Wickets: 0/5</div></div>
+        <div class="team-score"><h3>AI Target</h3><div class="runs" id="target-runs">—</div><div class="wickets" id="ai-wkts" style="color:var(--accent3)">Overs: 0.0</div></div>
+      </div>
+      <div class="pitch">
+        <div style="font-size:13px;color:#a0c080;margin-bottom:.5rem">Pick your shot</div>
+        <div class="over-dots" id="over-dots"></div>
+        <div class="ball-result" id="ball-result">●</div>
+      </div>
+      <div class="bat-area">
+        <button class="shot-btn" onclick="playShot(1)">1</button>
+        <button class="shot-btn" onclick="playShot(2)">2</button>
+        <button class="shot-btn" onclick="playShot(3)">3</button>
+        <button class="shot-btn" onclick="playShot(4)">4️⃣</button>
+        <button class="shot-btn" onclick="playShot(6)">6️⃣</button>
+        <button class="shot-btn" onclick="playShot(0)">Dot</button>
+      </div>
+      <div id="cricket-status" class="status" style="margin-top:1rem"></div>
+      <button class="btn" onclick="initCricket()" style="margin-top:.75rem">New Match</button>
+    </div>
+  </div>
+
+  <!-- LUDO -->
+  <div id="ludo" class="game-panel">
+    <div class="panel-title">🎲 Ludo</div>
+    <div id="ludo-game">
+      <div class="ludo-board" id="ludo-board"></div>
+      <div class="ludo-info">
+        <div id="ludo-status" class="status" style="margin:.75rem 0">Roll the dice to start!</div>
+        <button class="dice-btn" id="dice-btn" onclick="rollDice()">🎲</button>
+        <div style="margin-top:.75rem;display:flex;gap:10px;justify-content:center;flex-wrap:wrap" id="ludo-scores"></div>
+        <button class="btn" onclick="initLudo()" style="margin-top:.75rem">New Game</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 15-PUZZLE -->
+  <div id="puzzle" class="game-panel">
+    <div class="panel-title">🧩 15-Puzzle</div>
+    <div class="info-bar">
+      <span class="stat">Moves: <strong id="p-moves">0</strong></span>
+      <span class="stat">Time: <strong id="p-time">0s</strong></span>
+      <button class="btn" onclick="initPuzzle()">Shuffle</button>
+    </div>
+    <div id="puzzle-board"></div>
+    <div id="puzzle-status" class="status"></div>
+  </div>
+
+  <!-- SUDOKU -->
+  <div id="sudoku" class="game-panel">
+    <div class="panel-title">🔢 Sudoku</div>
+    <div class="info-bar">
+      <span class="stat">Errors: <strong id="s-errors">0</strong></span>
+      <button class="btn" onclick="initSudoku('easy')">Easy</button>
+      <button class="btn" onclick="initSudoku('hard')">Hard</button>
+      <button class="btn" onclick="solveSudoku()">Hint</button>
+    </div>
+    <div id="sudoku-board"></div>
+    <div id="sudoku-status" class="status"></div>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quiz" class="game-panel">
+    <div class="panel-title">🧠 General Quiz</div>
+    <div class="info-bar">
+      <span class="stat">Score: <strong id="q-score">0</strong></span>
+      <span class="stat">Q: <strong id="q-num">1</strong>/10</span>
+    </div>
+    <div id="quiz-game">
+      <div class="quiz-box">
+        <div class="quiz-progress"><div class="quiz-progress-fill" id="q-fill" style="width:10%"></div></div>
+        <div class="quiz-q" id="q-text"></div>
+        <div class="quiz-opts" id="q-opts"></div>
+      </div>
+    </div>
+    <div id="quiz-status" class="status"></div>
+  </div>
+
+  <!-- WORD SCRAMBLE -->
+  <div id="scramble" class="game-panel">
+    <div class="panel-title">🔤 Word Scramble</div>
+    <div class="info-bar">
+      <span class="stat">Score: <strong id="sc-score">0</strong></span>
+      <span class="stat">Streak: <strong id="sc-streak">0</strong>🔥</span>
+      <button class="btn" onclick="nextScramble()">Skip</button>
+    </div>
+    <div id="scramble-game">
+      <div class="hint-text" id="sc-hint"></div>
+      <div class="scrambled" id="sc-word"></div>
+      <input class="scramble-input" id="sc-input" placeholder="Type answer…" oninput="checkScramble()" autocomplete="off" spellcheck="false">
+      <div class="word-result" id="sc-result"></div>
+    </div>
+  </div>
+
+  <!-- MATH RUSH -->
+  <div id="math" class="game-panel">
+    <div class="panel-title">➕ Math Rush</div>
+    <div class="info-bar">
+      <span class="stat">Score: <strong id="m-score">0</strong></span>
+      <span class="stat">Streak: <strong id="m-streak">0</strong>⚡</span>
+      <button class="btn" onclick="initMath()">Restart</button>
+    </div>
+    <div id="math-game">
+      <div class="math-timer">Time left: <span id="m-time">15</span>s</div>
+      <div class="math-eq" id="m-eq"></div>
+      <input class="math-input" id="math-input" type="number" placeholder="?" oninput="checkMath()" autocomplete="off">
+      <div class="math-result" id="m-result"></div>
+    </div>
+  </div>
+
+  <!-- BIKE RACE -->
+  <div id="bikerace" class="game-panel">
+    <div class="panel-title">🏍️ Bike Race</div>
+    <div class="info-bar">
+      <span class="stat">Score: <strong id="br-score">0</strong></span>
+      <span class="stat">Best: <strong id="br-best">0</strong></span>
+      <span class="stat">Speed: <strong id="br-speed">1x</strong></span>
+      <button class="btn" onclick="startBikeRace()">New Race</button>
+    </div>
+    <canvas id="bikeCanvas" width="360" height="480" style="border-radius:14px;display:block"></canvas>
+    <div id="br-msg" class="status">Press New Race to start!</div>
+    <div style="display:flex;gap:10px;margin-top:4px">
+      <button class="btn" id="br-left" onmousedown="brInput('left',true)" onmouseup="brInput('left',false)" ontouchstart="brInput('left',true)" ontouchend="brInput('left',false)">◀ Left</button>
+      <button class="btn" id="br-right" onmousedown="brInput('right',true)" onmouseup="brInput('right',false)" ontouchstart="brInput('right',true)" ontouchend="brInput('right',false)">Right ▶</button>
+    </div>
+    <div class="hint">Avoid traffic — dodge left & right!</div>
+  </div>
+
+  <!-- CAR RACE -->
+  <div id="carrace" class="game-panel">
+    <div class="panel-title">🏎️ Car Race</div>
+    <div class="info-bar">
+      <span class="stat">Score: <strong id="cr-score">0</strong></span>
+      <span class="stat">Best: <strong id="cr-best">0</strong></span>
+      <span class="stat">Lap: <strong id="cr-lap">1</strong></span>
+      <button class="btn" onclick="startCarRace()">New Race</button>
+    </div>
+    <canvas id="carCanvas" width="360" height="480" style="border-radius:14px;display:block"></canvas>
+    <div id="cr-msg" class="status">Press New Race to start!</div>
+    <div style="display:flex;gap:10px;margin-top:4px">
+      <button class="btn" onmousedown="crInput('left',true)" onmouseup="crInput('left',false)" ontouchstart="crInput('left',true)" ontouchend="crInput('left',false)">◀ Left</button>
+      <button class="btn" onmousedown="crInput('right',true)" onmouseup="crInput('right',false)" ontouchstart="crInput('right',true)" ontouchend="crInput('right',false)">Right ▶</button>
+    </div>
+    <div class="hint">Overtake rivals — collect boost gems 💎!</div>
+  </div>
+
+  <!-- BUS RIDE -->
+  <div id="busride" class="game-panel">
+    <div class="panel-title">🚌 Bus Riding</div>
+    <div class="info-bar">
+      <span class="stat">Passengers: <strong id="bus-pass">0</strong></span>
+      <span class="stat">Dropped: <strong id="bus-dropped">0</strong></span>
+      <span class="stat">Score: <strong id="bus-score">0</strong></span>
+      <button class="btn" onclick="startBusRide()">New Route</button>
+    </div>
+    <canvas id="busCanvas" width="360" height="480" style="border-radius:14px;display:block"></canvas>
+    <div id="bus-msg" class="status">Press New Route to drive!</div>
+    <div style="display:flex;gap:10px;margin-top:4px">
+      <button class="btn" onmousedown="busInput('left',true)" onmouseup="busInput('left',false)" ontouchstart="busInput('left',true)" ontouchend="busInput('left',false)">◀ Left</button>
+      <button class="btn" onmousedown="busInput('right',true)" onmouseup="busInput('right',false)" ontouchstart="busInput('right',true)" ontouchend="busInput('right',false)">Right ▶</button>
+    </div>
+    <div class="hint">Pick up 🟡 passengers, avoid 🔴 potholes!</div>
+  </div>
+
+</div><!-- /hub -->
+
+<script src="script.js"></script>
+</body>
+</html>

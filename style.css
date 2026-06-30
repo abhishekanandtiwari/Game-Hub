@@ -1,0 +1,211 @@
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --night:#0a0e1a;
+  --morning:#1a2a4a;
+  --day:#1e3c6e;
+  --evening:#2d1b4e;
+  --card:#ffffff14;
+  --card-border:#ffffff22;
+  --text:#f0f4ff;
+  --text-dim:#a8b8d8;
+  --accent:#6ee7f7;
+  --accent2:#c084fc;
+  --accent3:#fbbf24;
+  --radius:14px;
+  --shadow:0 8px 32px rgba(0,0,0,0.35);
+}
+html,body{height:100%;font-family:'Segoe UI',system-ui,sans-serif;overflow-x:hidden}
+
+/* ── ANIMATED BG ── */
+body{
+  background:linear-gradient(135deg,#0a0e1a 0%,#1a1040 40%,#0d2540 70%,#0a0e1a 100%);
+  color:var(--text);
+  min-height:100vh;
+}
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.star{position:absolute;border-radius:50%;background:#fff;animation:twinkle var(--d,3s) var(--delay,0s) infinite alternate}
+@keyframes twinkle{0%{opacity:.2;transform:scale(1)}100%{opacity:.9;transform:scale(1.3)}}
+.nebula{position:fixed;border-radius:50%;filter:blur(80px);pointer-events:none;z-index:0;animation:drift 20s ease-in-out infinite alternate}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}100%{transform:translate(40px,-30px) scale(1.1)}}
+#orb1{width:500px;height:500px;background:radial-gradient(circle,#6ee7f730,transparent 70%);top:-100px;right:-100px;animation-duration:18s}
+#orb2{width:400px;height:400px;background:radial-gradient(circle,#c084fc25,transparent 70%);bottom:-80px;left:-80px;animation-duration:22s;animation-direction:alternate-reverse}
+#orb3{width:300px;height:300px;background:radial-gradient(circle,#fbbf2420,transparent 70%);top:40%;left:30%;animation-duration:26s}
+
+/* ── WELCOME SCREEN ── */
+#welcome{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:1rem;background:rgba(5,8,18,.85);backdrop-filter:blur(10px)}
+.welcome-box{background:linear-gradient(145deg,#1a2040f0,#0d1530f0);border:1px solid #6ee7f740;border-radius:24px;padding:3rem 2.5rem;max-width:420px;width:100%;text-align:center;box-shadow:0 0 60px #6ee7f715,var(--shadow);animation:fadeUp .6s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.welcome-icon{font-size:60px;margin-bottom:1rem;display:block;animation:bounce 2s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.welcome-box h1{font-size:28px;font-weight:700;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:.5rem}
+.welcome-box p{color:var(--text-dim);font-size:15px;margin-bottom:1.5rem}
+.welcome-box input{width:100%;padding:14px 18px;border-radius:12px;border:1px solid #6ee7f740;background:#ffffff10;color:var(--text);font-size:16px;outline:none;transition:border-color .2s;margin-bottom:1rem}
+.welcome-box input:focus{border-color:var(--accent)}
+.welcome-box input::placeholder{color:var(--text-dim)}
+.btn-enter{width:100%;padding:14px;border-radius:12px;border:none;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#0a0e1a;font-size:16px;font-weight:700;cursor:pointer;transition:transform .15s,box-shadow .15s;letter-spacing:.5px}
+.btn-enter:hover{transform:translateY(-2px);box-shadow:0 8px 24px #6ee7f740}
+.btn-enter:active{transform:scale(.97)}
+
+/* ── GREETING BANNER ── */
+#greeting-bar{position:sticky;top:0;z-index:50;padding:.75rem 2rem;background:rgba(10,14,26,.8);backdrop-filter:blur(12px);border-bottom:1px solid #ffffff10;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.greet-text{font-size:15px;font-weight:600;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.greet-time{font-size:13px;color:var(--text-dim)}
+
+/* ── MAIN LAYOUT ── */
+#hub{position:relative;z-index:1;padding:2rem 1.5rem 4rem;max-width:1100px;margin:0 auto;display:none}
+.hub-title{text-align:center;margin-bottom:2rem}
+.hub-title h2{font-size:32px;font-weight:800;letter-spacing:-1px;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hub-title p{color:var(--text-dim);font-size:14px;margin-top:4px}
+
+/* ── GAME GRID ── */
+.game-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px;margin-bottom:2rem}
+.game-card{background:var(--card);border:1px solid var(--card-border);border-radius:18px;padding:1.5rem 1rem;text-align:center;cursor:pointer;transition:transform .2s,border-color .2s,background .2s;position:relative;overflow:hidden}
+.game-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--c1,#6ee7f720),var(--c2,#c084fc10));opacity:0;transition:opacity .2s;border-radius:18px}
+.game-card:hover{transform:translateY(-5px) scale(1.03);border-color:#6ee7f760}
+.game-card:hover::before{opacity:1}
+.game-card.active{border-color:var(--accent);background:#6ee7f715}
+.game-card .icon{font-size:42px;margin-bottom:.6rem;display:block}
+.game-card .label{font-size:13px;font-weight:600;color:var(--text-dim)}
+
+/* ── GAME PANELS ── */
+.game-panel{display:none;animation:fadeUp .35s ease}
+.game-panel.active{display:flex;flex-direction:column;align-items:center;gap:1.25rem}
+.panel-title{font-size:22px;font-weight:700;text-align:center;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* ── INFO BAR ── */
+.info-bar{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:center;padding:.75rem 1.25rem;background:var(--card);border:1px solid var(--card-border);border-radius:12px}
+.stat{font-size:13px;color:var(--text-dim)}.stat strong{color:var(--text);font-weight:700}
+
+/* ── BUTTONS ── */
+.btn{padding:8px 20px;border-radius:10px;border:1px solid var(--card-border);background:var(--card);cursor:pointer;font-size:13px;font-weight:600;color:var(--text);transition:all .15s}
+.btn:hover{background:#ffffff20;border-color:var(--accent)}
+.btn:active{transform:scale(.96)}
+.btn-sm{padding:6px 14px;font-size:12px}
+
+/* ── SNAKE ── */
+#snakeCanvas{border:1px solid var(--card-border);border-radius:12px;display:block;background:rgba(255,255,255,.04)}
+.arrow-pad{display:grid;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,44px);gap:5px}
+.arrow-pad .btn{width:44px;height:44px;padding:0;font-size:18px;display:flex;align-items:center;justify-content:center}
+.spacer{width:44px;height:44px}
+
+/* ── TIC TAC TOE ── */
+#ttt-board{display:grid;grid-template-columns:repeat(3,90px);grid-template-rows:repeat(3,90px);gap:6px}
+.ttt-cell{width:90px;height:90px;border-radius:12px;border:1px solid var(--card-border);background:var(--card);cursor:pointer;font-size:40px;font-weight:700;display:flex;align-items:center;justify-content:center;transition:background .12s,transform .08s;user-select:none;color:var(--text)}
+.ttt-cell:hover:not(.taken){background:#ffffff18;transform:scale(1.05)}
+.ttt-cell.x{color:var(--accent)}
+.ttt-cell.o{color:var(--accent2)}
+.ttt-cell.win{background:#6ee7f718;border-color:var(--accent);animation:pop .25s ease}
+.ttt-cell.taken{cursor:default}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.1)}100%{transform:scale(1)}}
+
+/* ── MEMORY ── */
+#mem-board{display:grid;grid-template-columns:repeat(4,80px);gap:8px}
+.mem-card{width:80px;height:80px;position:relative;transform-style:preserve-3d;transition:transform .38s cubic-bezier(.4,0,.2,1);cursor:pointer}
+.mem-card.flipped,.mem-card.matched{transform:rotateY(180deg)}
+.card-face{position:absolute;inset:0;border-radius:12px;display:flex;align-items:center;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--card-border);font-size:28px}
+.card-front{background:var(--card);color:var(--text-dim)}
+.card-back{background:#ffffff10;transform:rotateY(180deg)}
+.mem-card.matched .card-back{background:#6ee7f715;border-color:var(--accent)}
+
+/* ── SUDOKU ── */
+#sudoku-board{display:grid;grid-template-columns:repeat(9,40px);grid-template-rows:repeat(9,40px);gap:1px;background:#6ee7f740;border:2px solid var(--accent);border-radius:4px;overflow:hidden}
+.s-cell{width:40px;height:40px;background:#0d1530;border:none;text-align:center;font-size:16px;font-weight:600;color:var(--text);outline:none;cursor:pointer;transition:background .1s;caret-color:var(--accent)}
+.s-cell:focus{background:#6ee7f718}
+.s-cell.given{color:var(--accent);background:#0a1020;cursor:default}
+.s-cell.error{background:#ff444430;color:#ff6666}
+.s-cell.b{border-right:2px solid var(--accent)}
+.s-cell.bb{border-bottom:2px solid var(--accent)}
+#sudoku-board .s-cell:nth-child(3n){border-right:2px solid var(--accent);}
+.sudoku-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+
+/* ── PUZZLE (15-puzzle) ── */
+#puzzle-board{display:grid;grid-template-columns:repeat(4,80px);grid-template-rows:repeat(4,80px);gap:5px;padding:8px;background:var(--card);border:1px solid var(--card-border);border-radius:14px}
+.p-tile{width:80px;height:80px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;cursor:pointer;transition:transform .12s,background .12s;user-select:none;border:1px solid var(--card-border)}
+.p-tile:not(.empty):hover{transform:scale(1.04)}
+.p-tile.empty{background:transparent;border-color:transparent;cursor:default}
+.p-tile:not(.empty){background:linear-gradient(135deg,#1a3060,#0d2040);color:var(--accent)}
+
+/* ── CRICKET ── */
+#cricket-game{width:100%;max-width:500px;background:var(--card);border:1px solid var(--card-border);border-radius:18px;padding:1.5rem;text-align:center}
+.cricket-score{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:1.5rem}
+.team-score{background:#ffffff08;border-radius:12px;padding:1rem;border:1px solid var(--card-border)}
+.team-score h3{font-size:13px;color:var(--text-dim);margin-bottom:.5rem}
+.team-score .runs{font-size:32px;font-weight:800;color:var(--accent)}
+.team-score .wickets{font-size:13px;color:var(--accent2)}
+.pitch{background:linear-gradient(180deg,#1a4020,#2d5a1a);border-radius:8px;padding:1rem;margin:1rem 0;position:relative}
+.bat-area{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:1rem}
+.shot-btn{padding:10px 16px;border-radius:10px;border:1px solid var(--card-border);background:#ffffff10;cursor:pointer;font-size:13px;font-weight:600;color:var(--text);transition:all .15s;min-width:60px}
+.shot-btn:hover{background:#6ee7f730;border-color:var(--accent)}
+.ball-result{font-size:28px;font-weight:900;min-height:42px;color:var(--accent3);animation:none}
+.ball-result.flash{animation:flashIn .4s ease}
+@keyframes flashIn{0%{transform:scale(.5);opacity:0}70%{transform:scale(1.3)}100%{transform:scale(1);opacity:1}}
+.over-dots{display:flex;gap:5px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.dot{width:28px;height:28px;border-radius:50%;background:#ffffff10;border:1px solid var(--card-border);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+.dot.run0{background:#444}
+.dot.run1,.dot.run2,.dot.run3{background:#2d5a1a}
+.dot.run4{background:#1a4060}
+.dot.run6{background:#4a1a60}
+.dot.wicket{background:#6a1a1a}
+
+/* ── LUDO ── */
+#ludo-game{width:100%;max-width:420px}
+.ludo-board{display:grid;grid-template-columns:repeat(15,1fr);grid-template-rows:repeat(15,1fr);width:360px;height:360px;border:2px solid var(--card-border);border-radius:8px;overflow:hidden;margin:0 auto}
+.ludo-cell{display:flex;align-items:center;justify-content:center;font-size:10px;position:relative}
+.ludo-home{border-radius:4px}
+.ludo-info{text-align:center;margin-top:1rem}
+.dice-btn{width:60px;height:60px;border-radius:12px;border:2px solid var(--card-border);background:var(--card);cursor:pointer;font-size:30px;display:flex;align-items:center;justify-content:center;margin:0 auto;transition:all .15s}
+.dice-btn:hover{background:#ffffff20;transform:rotate(20deg) scale(1.05)}
+.token{width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,.5);position:absolute;font-size:8px;display:flex;align-items:center;justify-content:center;font-weight:700;z-index:2;transition:all .3s;cursor:pointer}
+
+/* ── QUIZ ── */
+#quiz-game{max-width:500px;width:100%}
+.quiz-box{background:var(--card);border:1px solid var(--card-border);border-radius:18px;padding:1.75rem}
+.quiz-q{font-size:17px;font-weight:600;margin-bottom:1.25rem;line-height:1.5;color:var(--text)}
+.quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quiz-opt{padding:12px;border-radius:10px;border:1px solid var(--card-border);background:#ffffff08;cursor:pointer;font-size:14px;font-weight:500;color:var(--text);transition:all .15s;text-align:left}
+.quiz-opt:hover{background:#ffffff18;border-color:var(--accent)}
+.quiz-opt.correct{background:#6ee7f720;border-color:var(--accent);color:var(--accent)}
+.quiz-opt.wrong{background:#ff444420;border-color:#ff4444;color:#ff6666}
+.quiz-progress{height:6px;background:#ffffff10;border-radius:3px;margin-bottom:1.25rem;overflow:hidden}
+.quiz-progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:3px;transition:width .4s ease}
+
+/* ── WORD SCRAMBLE ── */
+#scramble-game{max-width:400px;width:100%;text-align:center}
+.scrambled{font-size:36px;font-weight:800;letter-spacing:12px;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin:1rem 0}
+.scramble-input{width:100%;padding:14px;border-radius:12px;border:1px solid var(--card-border);background:var(--card);color:var(--text);font-size:18px;text-align:center;outline:none;letter-spacing:3px;transition:border-color .2s}
+.scramble-input:focus{border-color:var(--accent)}
+.hint-text{font-size:13px;color:var(--text-dim);min-height:20px}
+.word-result{font-size:22px;font-weight:700;min-height:32px}
+.word-result.correct{color:var(--accent)}
+.word-result.wrong{color:#ff6666;animation:shake .3s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+
+/* ── MATH CHALLENGE ── */
+#math-game{max-width:380px;width:100%;text-align:center}
+.math-eq{font-size:42px;font-weight:800;margin:1rem 0;color:var(--accent)}
+.math-input{width:180px;padding:14px;border-radius:12px;border:1px solid var(--card-border);background:var(--card);color:var(--text);font-size:24px;text-align:center;outline:none;transition:border-color .2s}
+.math-input:focus{border-color:var(--accent)}
+.math-result{font-size:20px;font-weight:700;min-height:30px}
+.math-result.correct{color:var(--accent)}
+.math-result.wrong{color:#ff6666}
+.math-timer{font-size:13px;color:var(--text-dim)}
+.math-timer span{color:var(--accent3);font-weight:700}
+
+/* ── STATUS TEXT ── */
+.status{font-size:15px;font-weight:600;min-height:22px;text-align:center;color:var(--text)}
+.hint{font-size:13px;color:var(--text-dim);text-align:center}
+
+/* ── RESPONSIVE ── */
+@media(max-width:600px){
+  .game-grid{grid-template-columns:repeat(3,1fr)}
+  #ttt-board{grid-template-columns:repeat(3,78px);grid-template-rows:repeat(3,78px)}
+  .ttt-cell{width:78px;height:78px;font-size:34px}
+  #mem-board{grid-template-columns:repeat(4,68px)}
+  .mem-card{width:68px;height:68px}
+  #puzzle-board{grid-template-columns:repeat(4,68px);grid-template-rows:repeat(4,68px)}
+  .p-tile{width:68px;height:68px;font-size:18px}
+  #sudoku-board{grid-template-columns:repeat(9,34px);grid-template-rows:repeat(9,34px)}
+  .s-cell{width:34px;height:34px;font-size:14px}
+  .ludo-board{width:300px;height:300px}
+  .quiz-opts{grid-template-columns:1fr}
+}
